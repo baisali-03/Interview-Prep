@@ -16,11 +16,13 @@ const Card = styled.div`
     box-shadow: 0 12px 30px rgba(0,0,0,0.12);
   }
 `;
+
 export const StyledLink = styled(Link)`
   text-decoration: none;   
   color: inherit;          
   display: block;         
 `;
+
 const LevelBadge = styled.span<{ level: string }>`
   padding: 4px 10px;
   border-radius: 12px;
@@ -30,6 +32,7 @@ const LevelBadge = styled.span<{ level: string }>`
   background-color: ${({ level }) =>
     level === 'Beginner' ? '#16a34a' : level === 'Intermediate' ? '#f97316' : '#dc2626'};
 `;
+
 const Title = styled.h3`
   font-size: 18px;
   margin-bottom: 8px;
@@ -54,20 +57,35 @@ const Description = styled.p`
   color: #555;
 `;
 
+const categoryColors: Record<string, string> = {
+  'Core': '#2563eb',
+  'Hooks': '#cfe430',
+  'JavaScript': '#6e2617',
+  'Architecture': '#db8383',
+  'Patterns': '#7c3aed',
+  'Performance': '#0d8f41',
+  'Advanced': '#0891b2',
+};
+
 interface Props {
   concept: Concept;
 }
 
 export default function ConceptCard({ concept }: Props) {
+  const words = concept.definition.split(' ');
+  const truncatedDescription = words.length > 10
+    ? words.slice(0, 10).join(' ') + '...'
+    : concept.definition;
+
   return (
     <StyledLink href={`/concepts/${concept.slug}`}>
       <Card>
         <BadgeRow>
-          <Badge color="#2563eb">{concept.category}</Badge>
+          <Badge color={categoryColors[concept.category] || '#2563eb'}>{concept.category}</Badge>
           <LevelBadge level={concept.level}>{concept.level}</LevelBadge>
         </BadgeRow>
         <Title>{concept.title}</Title>
-        <Description>{concept.definition}</Description>
+        <Description>{truncatedDescription}</Description>
       </Card>
     </StyledLink>
   );

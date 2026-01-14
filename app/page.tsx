@@ -21,6 +21,14 @@ export default function HomePage() {
 
   return (
     <main style={{ padding: 20 }}>
+      <style>{`
+        ::-webkit-scrollbar {
+          display: none;
+        }
+        * {
+          scrollbar-width: none;
+        }
+      `}</style>
       <h1 className="title">React Concepts (Interview Ready)</h1>
 
       <ConceptFilters

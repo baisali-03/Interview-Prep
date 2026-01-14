@@ -22,6 +22,23 @@ const ExplainBox = styled.div`
   margin: 24px 0;
 `;
 
+const Question = styled.div`
+  background: #f8fafc;
+  border-left: 4px solid #6366f1;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+`;
+
+const Q = styled.h4`
+  margin: 0 0 8px;
+  font-weight: 600;
+`;
+const A = styled.p`
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+`;
 const PreCode = styled.pre`
   background: #080850;
   padding: 16px;
@@ -31,7 +48,7 @@ const PreCode = styled.pre`
 
 export default function ConceptDetail() {
   const params = useParams();
-  const slug = params?.slugs;
+  const slug = params?.slugs as string;
 
   const concept = concepts.find(c => c.slug === slug);
 
@@ -39,8 +56,8 @@ export default function ConceptDetail() {
 
   return (
     <Wrapper>
-
       <h1>{concept.title}</h1>
+        <p>{concept.definition}</p>
       <ExplainBox>
         <strong>Explain in 30 seconds:</strong>
         <p>{concept.explain30}</p>
@@ -72,9 +89,16 @@ export default function ConceptDetail() {
         </ul>
       </Section>
 
+       {/* INTERVIEW SECTION */}
       <Section>
-        <h3>Interview Explanation</h3>
-        <p>{concept.interview}</p>
+        <h2>Interview Questions & Answers</h2>
+
+        {concept.interviewQnA.map((qa, index) => (
+          <Question key={index}>
+            <Q>Q{index + 1}. {qa.question}</Q>
+            <A>{qa.answer}</A>
+          </Question>
+        ))}
       </Section>
     </Wrapper>
   );
